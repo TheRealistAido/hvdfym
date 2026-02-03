@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dull-pink: #e2b4bd;
+            --dusty-rose: #9b6b6b;
+            --warm-cream: #fdf6f6;
+            --glass: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--warm-cream);
+            color: #5d4e50;
+            overflow: hidden;
+            touch-action: pan-y;
+            height: 100vh;
+        }
+
+        .floating-item {
+            position: fixed;
+            bottom: -10vh;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0;
+            animation: floatUp 6s ease-in forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+            20% { opacity: 0.7; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        .scroller {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            height: 100vh;
+            width: 100vw;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .scroller::-webkit-scrollbar { display: none; }
+
+        .slide {
+            flex: 0 0 100vw;
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.7);
+            padding: 40px 25px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(226, 180, 189, 0.2);
+            width: 100%;
+            max-width: 320px;
+            z-index: 10;
+        }
+
+        .icon { font-size: 45px; margin-bottom: 20px; display: block; }
+        h1 { color: var(--dusty-rose); font-size: 1.6rem; margin-bottom: 15px; font-weight: 500; }
+        p { font-size: 1.05rem; line-height: 1.6; opacity: 0.9; }
+        .highlight { color: #d18d99; font-weight: 600; }
+
+        .hint {
+            position: fixed;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            opacity: 0.4;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroller">
+        <div class="slide">
+            <div class="card">
+                <span class="icon">💌</span>
+                <h1>hey you.</h1>
+                <p>i put this together just for you... swipe to see the rest.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <span class="icon">⌛</span>
+                <h1>finally...</h1>
+                <p>i just couldn't wait at all to show you this. waiting <span class="highlight">13 days</span> was wayyy more painful than i thought it would be.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <span class="icon">✨</span>
+                <h1>real talk.</h1>
+                <p>you’re actually my <span class="highlight">favorite person</span>. things just feel different when you're around.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <span class="icon">🍭</span>
+                <h1>sweetest energy.</h1>
+                <p>you have this way of making everything better without even trying. it's rare.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <span class="icon">🎀</span>
+                <h1>truly...</h1>
+                <p>nobody else hits the vibe quite like you do. thanks for being you.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <span class="icon">💖</span>
+                <h1>happy valentine's!</h1>
+                <p>i hope you enjoy this day to the absolute fullest. stay amazing. ✨</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <span class="icon">🤫</span>
+                <h1>wait...</h1>
+                <p>i actually wanted to ask you something today...</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="card">
+                <span class="icon">🌹</span>
+                <h1>so...</h1>
+                <p>would you want to be my <span class="highlight">valentine</span>? <br><br> tell me your answer on discord 🧸</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hint">swipe left ➔</div>
+
+    <script>
+        const symbols = ['🌸', '🤍', '✨', '☁️', '🧸', '🎀', '🍬', '🌷'];
+        function spawn() {
+            const item = document.createElement('div');
+            item.className = 'floating-item';
+            item.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            item.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 6000);
+        }
+        setInterval(spawn, 500);
+    </script>
+</body>
+</html>
